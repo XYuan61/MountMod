@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  【备用形态】不走 Bannerlord.ModuleLoader 的单 dll 直挂 SubModule.xml（只支持 v1.4.8）
+
+  用途：排查两类问题——
+    ① loader 加载了却没加载实现 dll（崩溃转储里查不到 MountMod.v1.4.8）；
+    ② 多挂一个 loader 会让别的 loader 型 mod 的生命周期被多展开（2026-09-18 的启动崩溃就是这样触发的）。
+  用法：把本文件改名为 SubModule.xml 覆盖同名文件 → 完全重启游戏。
+
+  ⚠️ 与主形态的区别：不再支持 v1.3.15 / v1.4.5 / v1.4.6 / v1.4.7（只挂 v1.4.8 那一个 dll），
+     且不再引用 Bannerlord.ModuleLoader.MountMod.dll（那个文件留着不碍事，只是没人用它）。
+  恢复主形态：从 `MountMod_C#\Packaging\SubModule.xml` 拷回并改名为 SubModule.xml。
+-->
+<Module>
+	<Name value="MountMod"/>
+	<Id value="MountMod"/>
+	<Version value="v0.1.0"/>
+	<SingleplayerModule value="true"/>
+	<MultiplayerModule value="false"/>
+	<DependedModules>
+		<DependedModule Id="Bannerlord.Harmony"/>
+		<DependedModule Id="Bannerlord.ButterLib"/>
+		<DependedModule Id="Bannerlord.UIExtenderEx"/>
+		<DependedModule Id="Bannerlord.MBOptionScreen"/>
+		<DependedModule Id="Native"/>
+		<DependedModule Id="SandBoxCore"/>
+		<DependedModule Id="Sandbox"/>
+		<DependedModule Id="StoryMode"/>
+	</DependedModules>
+	<SubModules>
+		<SubModule>
+			<Name value="MountMod" />
+			<DLLName value="MountMod.v1.4.8.dll" />
+			<SubModuleClassType value="MountMod.MountModSubModule" />
+			<Tags>
+				<Tag key="DedicatedServerType" value="none" />
+				<Tag key="IsNoRenderModeElement" value="false" />
+			</Tags>
+		</SubModule>
+	</SubModules>
+	<Xmls />
+</Module>

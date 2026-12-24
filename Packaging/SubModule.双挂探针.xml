@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  【双挂探针形态】同一模块里同时声明两个 SubModule：
+    ① 直挂 MountMod.v1.4.8.dll —— 我们的代码一定能跑起来，并在最早时机挂上 Trace 转发器；
+    ② 照常挂 Bannerlord.ModuleLoader.MountMod.dll —— 让 loader 干它的事。
+
+  为什么这样设计（2026-09-18 排查）：
+    loader 的报错全部走 .NET 的 Trace（默认只写 OutputDebugString，不落 rgl_log），
+    所以「loader 明明失败了，日志里却一片安静」。①先跑起来挂上 Trace 监听器之后，
+    ②里 loader 的每一条 Trace（No implementations found. / No compatible implementations were found! /
+    Implementation xxx is missing or has an invalid GameVersion …）都会写进 rgl_log_<pid>.txt。
+
+  另外：loader 扫描 `MountMod.v*.dll` 时，v1.4.8 已被引擎加载（会被它按"已加载程序集"排除），
+  因此它会回退加载 v1.3.15 那份实现 —— 只要日志里出现第二条 [MountMod v0.1.0] 的加载记录，
+  就证明「loader 在我们这个模块目录里是能加载实现的」，问题就只跟 v1.4.8 那份文件有关。
+
+  用法：改名为 SubModule.xml 覆盖 → 完全重启游戏。
+-->
+<Module>
+	<Name value="MountMod"/>
+	<Id value="MountMod"/>
+	<Version value="v0.1.0"/>
+	<SingleplayerModule value="true"/>
+	<MultiplayerModule value="false"/>
+	<DependedModules>
+		<DependedModule Id="Bannerlord.Harmony"/>
+		<DependedModule Id="Bannerlord.ButterLib"/>
+		<DependedModule Id="Bannerlord.UIExtenderEx"/>
+		<DependedModule Id="Bannerlord.MBOptionScreen"/>
+		<DependedModule Id="Native"/>
+		<DependedModule Id="SandBoxCore"/>
+		<DependedModule Id="Sandbox"/>
+		<DependedModule Id="StoryMode"/>
+	</DependedModules>
+	<SubModules>
+		<SubModule>
+			<Name value="MountMod" />
+			<DLLName value="MountMod.v1.4.8.dll" />
+			<SubModuleClassType value="MountMod.MountModSubModule" />
+			<Tags>
+				<Tag key="DedicatedServerType" value="none" />
+				<Tag key="IsNoRenderModeElement" value="false" />
+			</Tags>
+		</SubModule>
+		<SubModule>
+			<Name value="Bannerlord Module Loader" />
+			<DLLName value="Bannerlord.ModuleLoader.MountMod.dll" />
+			<SubModuleClassType value="Bannerlord.ModuleLoader.SubModule" />
+			<Tags>
+				<Tag key="LoaderFilter" value="MountMod.v*.dll" />
+				<Tag key="DedicatedServerType" value="none" />
+				<Tag key="IsNoRenderModeElement" value="false" />
+			</Tags>
+		</SubModule>
+	</SubModules>
+	<Xmls />
+</Module>

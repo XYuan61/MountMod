@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  【探针形态】保持 loader 不变（照旧往 MBSubModuleBase 上挂那 30 个 postfix），
+  只把 LoaderFilter 换成"永远匹配不到"的模式 —— 于是 loader 找不到任何实现 dll，
+  _subModules 为空，但那一层 patch 依然生效。
+
+  用途：区分到底是「只是多了一层 patch」还是「加载实现这个动作」
+        触发了 MeritMod 的 OnSubModuleLoad 被反复调用（2026-09-18 排查用）。
+  用法：改名为 SubModule.xml 覆盖 → 完全重启游戏。
+-->
+<Module>
+	<Name value="MountMod"/>
+	<Id value="MountMod"/>
+	<Version value="v0.1.0"/>
+	<SingleplayerModule value="true"/>
+	<MultiplayerModule value="false"/>
+	<DependedModules>
+		<DependedModule Id="Bannerlord.Harmony"/>
+		<DependedModule Id="Bannerlord.ButterLib"/>
+		<DependedModule Id="Bannerlord.UIExtenderEx"/>
+		<DependedModule Id="Bannerlord.MBOptionScreen"/>
+		<DependedModule Id="Native"/>
+		<DependedModule Id="SandBoxCore"/>
+		<DependedModule Id="Sandbox"/>
+		<DependedModule Id="StoryMode"/>
+	</DependedModules>
+	<SubModules>
+		<SubModule>
+			<Name value="Bannerlord Module Loader" />
+			<DLLName value="Bannerlord.ModuleLoader.MountMod.dll" />
+			<SubModuleClassType value="Bannerlord.ModuleLoader.SubModule" />
+			<Tags>
+				<Tag key="LoaderFilter" value="ZZZ_NOMATCH.v*.dll" />
+				<Tag key="DedicatedServerType" value="none" />
+				<Tag key="IsNoRenderModeElement" value="false" />
+			</Tags>
+		</SubModule>
+	</SubModules>
+	<Xmls />
+</Module>

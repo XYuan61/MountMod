@@ -1,0 +1,25 @@
+# ---- build artifacts ----
+bin/
+obj/
+BuildOutput/
+*.pdb
+
+# ---- IDE / editor ----
+.vs/
+*.user
+*.suo
+*.swp
+*~
+
+# ---- OS ----
+Thumbs.db
+desktop.ini
+
+# ---- 备份杂项（*.bak-* 这类快照；历史已在 git 里，不需要再进库）----
+*.bak*
+
+# ⚠️ 下列两个**故意留在库里**，别当杂物删：
+#    packages/  = Newtonsoft.Json，六套 csproj 用 HintPath 引用（删了 clone 下来编译不过）
+#    LoaderLib/Bannerlord.ModuleLoader.MountMod.dll = 按游戏版本加载对应 dll 的 loader（删了装上加载不了）
+# ---- 图表生成物（archify 产物，可重新生成）----
+.archify/

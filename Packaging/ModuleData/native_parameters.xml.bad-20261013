@@ -1,0 +1,61 @@
+<!--You can add new or override old native combat parameters by adding nodes to this xml. For examples please refer to: Native/ModuleData/native_parameters.xml.-->
+<!--
+  MountMod native parameter overrides.
+
+  =============================================================================
+  A) LOWER THE COLLISION RESISTANCE BETWEEN NON-HUMANOID UNITS (= HORSES)
+     Vanilla: non_humanoid_collision_resistance_minimum_limit_sp = 0.75
+              non_humanoid_collision_resistance_multiplier_sp    = 2.0
+     v1 of this file used 0.05 / 0.2 and the observed behaviour (two horses
+     pushing head-to-head take very long to get unstuck during large cavalry
+     charges) did NOT change at all. So now both are set to 0 (fully disabled)
+     to make the effect unmistakable IF the override mechanism works at all.
+
+  =============================================================================
+  B) SENTINEL: "does this override even reach the engine?"
+     ragdoll_impulse_multiplier is normally 20.0. Setting it to 200.0 makes
+     corpses fly dramatically further, a purely VISUAL signal that needs no
+     measurement and shows up in every battle.
+
+     How to read it:
+       * corpses fly much further  => the override DOES work, so A is a
+                                      value/semantics problem (keep tuning A).
+       * corpses behave as usual   => the override mechanism itself is NOT
+                                      taking effect, and tuning A is pointless.
+                                      Report this back instead of tuning further.
+     This sentinel is TEMPORARY and will be removed once the question is answered.
+
+  =============================================================================
+  C) CLOSED EXPERIMENT (2026-10-13): "why do AI foot units WALK?"
+
+     Both of these were TESTED IN GAME and both were RULED OUT. The line for the
+     second one is deliberately gone. Do NOT re-add it and do NOT re-test them:
+
+       * Monster.WalkingSpeedLimit (monsters.xml). Two in-game rounds
+         (1.8 then 4.5 then 1.0). It only changes the animation PLAYBACK RATE:
+         at 4.5 the units moved faster but still played the WALK animation
+         (owner: "like they got a speed boost").
+       * bipedal_sprint_speed_ratio (vanilla 0.37, tried 0.01). Still the WALK
+         animation. Not the knob either.
+
+     What actually decides it (established later the same day):
+       the native "slow down as you approach the target" behaviour. Our own
+       MountMod behaviour used to hand control back by REMOVING the
+       NeverSlowDown flag once the unit got within 3.0 m of its formation slot,
+       and the native code then caps speed below the walking threshold
+       (human = 1.8 m/s), which plays the WALK animation. Fixed on our side by
+       lowering that release radius (see MountModAllOutRunBehavior.cs), not by
+       any native parameter.
+
+  =============================================================================
+  Only the non-humanoid (horse) group is touched in A; the humanoid (foot)
+  group and the _mp (multiplayer) group are left untouched.
+
+  To revert: delete this file, or restore the vanilla values (0.75 / 2.0 / 20.0).
+  No dll rebuild is ever needed for this file.
+-->
+<native_parameters>
+	<native_parameter id="non_humanoid_collision_resistance_minimum_limit_sp" value="0" />
+	<native_parameter id="non_humanoid_collision_resistance_multiplier_sp" value="0" />
+	<native_parameter id="ragdoll_impulse_multiplier" value="200.0" />
+</native_parameters>

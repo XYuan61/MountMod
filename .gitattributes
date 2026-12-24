@@ -1,0 +1,26 @@
+# ── 行尾策略：**刻意不做任何转换** ──
+# 本仓库里 LF、CRLF、混合行尾都存在（各有历史原因），autocrlf 类转换会制造大量假 diff，
+# 也会把 BOM/行尾搞成"改一个字符就整文件重写"。⇒ 一律按原样存储。
+* -text
+
+# ── 二进制：不做 diff、不做行尾转换（下列文件按体积/许可在库里是有意的，见 README）──
+*.dll    binary
+*.pdb    binary
+*.nupkg  binary
+*.zip    binary
+*.7z     binary
+*.exe    binary
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.ico    binary
+*.xlsm   binary
+*.dds    binary
+*.tga    binary
+*.ttf    binary
+*.otf    binary
+
+# ── 文本：保留 diff，C# 单独给语法高亮 ──
+*.cs     diff=csharp
+*.csproj diff=xml
+*.xml    diff=xml
