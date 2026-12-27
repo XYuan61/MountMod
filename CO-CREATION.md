@@ -95,3 +95,36 @@
 ## 六、许可
 
 代码与文档按 MIT License 授权（见 `LICENSE`）；署名与致谢约定见 `NOTICE.md`。
+
+## 附录：GitHub 新手一步一步（网页上点就行，不用会命令行）
+
+**先认识页面**：打开一个仓库页面，中间就是文件列表。**点文件名就能看内容**（不用下载）；点 `.md` 文件同样能直接读。想存下来：右侧 `Code` 按钮 → `Download ZIP` 下整份源码。
+
+**找到共创指南**：每个仓库根目录里都有 **`CO-CREATION.md`**（8 个仓库同名同位置）；开发/提 PR 的规矩看根目录 `CONTRIBUTING.md`。
+
+### 1) 我要做子 Mod（不用 Fork，新建自己的仓库）
+1. 登录 GitHub → 右上角 **+ → New repository**。
+2. 起名（英文/短横线，例 `MyMeritSubMod`）、选 **Public** → **Create repository**。
+3. 新仓库页点 **uploading an existing file**（或 **Add file → Upload files**），把 Mod 文件夹拖进去 → 下面 **Commit changes**。
+4. 点 `README.md` → 右上角**铅笔** → 写清：这是什么、**`Requires: 原 Mod vX.Y.Z`**（你测过的版本）、怎么装 → **Commit changes**。
+5. 发布下载：仓库页右侧 **Releases → Create a new release** → Tag 填自己的版本（例 `v1.0.0`）→ 标题写 `v1.0.0 · for 原 Mod vX.Y.Z` → 把 zip 拖进附件 → **Publish release**。
+
+### 2) 我要改官方代码做衍生版（Fork）
+1. 打开官方仓库 → 右上角 **Fork** → **Create fork**（复制一份到你账号；你的仓库会显示 forked from …）。
+2. 在你 fork 里改文件：点文件 → 右上铅笔 → 改完 `Commit changes`；或 `Code → Download ZIP` 下回去改、再传。
+3. 按 `CO-CREATION.md` §二：**改 `Packaging\SubModule.xml` 的 Id、改仓库/发布名、改版本号**（写 based on 原 Mod vX.Y.Z），保留 `LICENSE`、`NOTICE.md`。
+4. 发 Release 同上。
+
+### 3) 我想把改动提回官方（Pull Request）
+1. 先 **Fork** 官方仓库（同上）；在你的 fork 里改好。
+2. 点你仓库页面上方的 **Contribute → Open pull request** → **Create pull request**。
+3. 标题一句话；正文写：**改了什么、为什么、测试版本（游戏 + 原 Mod）、存档兼容、影响范围**（想更稳就先在官方仓库 **Issues → New issue** 写 `[融合请求]` 问一声）。
+4. 等维护者回复；合并后你的名字会进更新日志/致谢。不合并也不影响你按子 Mod / 衍生版自己发。
+
+### 4) 常见小词
+- **Repository（仓库）**= 项目文件与历史；**Commit（提交）**= 一次保存（自动留记录）；**Branch（分支）**= 平行版本线。
+- **Fork**= 把别人仓库复制一份到你账号下（仍标着来自哪）；**Clone**= 用 git 工具下到本地（不会命令就用 Download ZIP）。
+- **Issue**= 发帖报告问题/提建议；**Pull Request（PR）**= 请求对方合并你的修改；**Tag / Release**= 给某次提交贴版本标签 / 发布带下载附件的版本页。
+- **Star**= 收藏点赞；**Watch**= 关注更新通知。
+
+> 还是不确定？在群里问，或先在官方仓库开个 Issue 问——**别怕问，先问比闷头改省事**。
