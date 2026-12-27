@@ -65,7 +65,7 @@ foreach ($v in 'v1.3.15','v1.4.5','v1.4.6','v1.4.7','v1.4.8','v1.5.7') {
 
 ## 想参与开发
 
-读 [`CONTRIBUTING.md`](CONTRIBUTING.md)。共创玩法（衍生、子 Mod、融合请求）见 [`CO-CREATION.md`](CO-CREATION.md)。外部贡献者可以只改一小块而不碰全局 —— 文档里写清了哪些能改、哪些要先问。
+读 [`CONTRIBUTING.md`](CONTRIBUTING.md)。共创先选路——**子 Mod（以 MountMod 为前置、与官方共存）**还是**衍生版（修改本体、与官方不共存）**；版本号写法、GitHub 仓库做法、Fork/PR 说明见 [`CO-CREATION.md`](CO-CREATION.md)。外部贡献者可以只改一小块而不碰全局 —— 文档里写清了哪些能改、哪些要先问。
 
 ## 仓库里的二进制文件
 
